@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="todo-header">
+    <h2 style="border: none; margin: 0; padding: 0;">F2.4 Active Members & Borrowed Authors</h2>
+</div>
+
+<h3>(a) Members With More Loans Than the Average</h3>
+<p style="margin-top: 0;">
+    <strong>Average loans per member (including 0-loan members):</strong>
+    <span class="badge" style="font-size: 0.85em;">{{ "%.2f"|format(avg_loans or 0) }}</span>
+</p>
+
+<table>
+    <tr>
+        <th>Member ID</th>
+        <th>Name</th>
+        <th>Loan Count</th>
+    </tr>
+    {% for member in top_members %}
+    <tr>
+        <td>{{ member.member_id }}</td>
+        <td>{{ member.name }}</td>
+        <td>{{ member.loan_count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>(b) Authors With at Least One Borrowed Book</h3>
+<table>
+    <tr>
+        <th>Author ID</th>
+        <th>Author Name</th>
+        <th>Country</th>
+    </tr>
+    {% for author in borrowed_authors %}
+    <tr>
+        <td>{{ author.author_id }}</td>
+        <td>{{ author.name }}</td>
+        <td>{{ author.country }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

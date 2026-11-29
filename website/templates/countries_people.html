@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="todo-header">
+    <h2 style="border: none; margin: 0; padding: 0;">F2.6 Countries & People</h2>
+</div>
+
+<h3>(a) All Countries (Authors & Publishers — UNION)</h3>
+<table>
+    <tr>
+        <th>Country</th>
+    </tr>
+    {% for row in all_countries %}
+    <tr>
+        <td>{{ row.country }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>(b) Countries With Both an Author and a Publisher (INTERSECT)</h3>
+<table>
+    <tr>
+        <th>Country</th>
+    </tr>
+    {% for row in both_countries %}
+    <tr>
+        <td>{{ row.country }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>(c) Countries With an Author Only (EXCEPT)</h3>
+<table>
+    <tr>
+        <th>Country</th>
+    </tr>
+    {% for row in author_only_countries %}
+    <tr>
+        <td>{{ row.country }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>(d) Authors and Members List (UNION ALL)</h3>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Type</th>
+    </tr>
+    {% for person in people %}
+    <tr>
+        <td>{{ person.name }}</td>
+        <td>{{ person.type }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

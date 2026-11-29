@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="todo-header">
+    <h2 style="border: none; margin: 0; padding: 0;">F2.3 Best of the Category</h2>
+</div>
+
+<h3>(a) Most Expensive Book in Each Category</h3>
+<table>
+    <tr>
+        <th>Category</th>
+        <th>Title</th>
+        <th>Price</th>
+    </tr>
+    {% for book in most_expensive %}
+    <tr>
+        <td>{{ book.category_name }}</td>
+        <td>{{ book.title }}</td>
+        <td>${{ "%.2f"|format(book.price) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>(b) Books Priced Above Their Own Category Average</h3>
+<table>
+    <tr>
+        <th>Category</th>
+        <th>Title</th>
+        <th>Price</th>
+        <th>Category Avg</th>
+    </tr>
+    {% for book in above_cat_avg %}
+    <tr>
+        <td>{{ book.category_name }}</td>
+        <td>{{ book.title }}</td>
+        <td>${{ "%.2f"|format(book.price) }}</td>
+        <td>${{ "%.2f"|format(book.category_avg_price) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="todo-header">
+    <h2 style="border: none; margin: 0; padding: 0;">F2.5 Book Reviews</h2>
+</div>
+
+<h3>(a) All Books Review Summary</h3>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Reviews</th>
+        <th>Avg Rating</th>
+        <th>Label</th>
+    </tr>
+    {% for book in book_reviews %}
+    <tr>
+        <td>{{ book.book_id }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.review_count }}</td>
+        <td>{{ "%.2f"|format(book.avg_rating) }}</td>
+        <td>{{ book.rating_label }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>(b) Books Rated Above the Overall Average</h3>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Reviews</th>
+        <th>Avg Rating</th>
+        <th>Overall Avg</th>
+    </tr>
+    {% for book in above_avg_books %}
+    <tr>
+        <td>{{ book.book_id }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.review_count }}</td>
+        <td>{{ "%.2f"|format(book.avg_rating) }}</td>
+        <td>{{ "%.2f"|format(book.overall_avg_rating) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
